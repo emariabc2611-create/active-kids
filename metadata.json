@@ -1,0 +1,12 @@
+{
+  "name": "Active Kids",
+  "description": "Una aplicación gamificada que convierte la actividad física en una aventura para niños, permitiéndoles capturar criaturas, cumplir retos y competir en rankings mientras padres y profesores siguen su progreso.",
+  "requestFramePermissions": [
+    "geolocation"
+  ],
+  "majorCapabilities": [
+    "Firebase",
+    "Google Maps API",
+    "Gemini AI"
+  ]
+}

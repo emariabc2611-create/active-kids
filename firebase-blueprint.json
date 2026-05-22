@@ -1,0 +1,146 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "Represents a user of the app (child, parent, or teacher).",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "name": { "type": "string" },
+        "email": { "type": "string" },
+        "role": { "type": "string", "enum": ["child", "parent", "teacher"] },
+        "age": { "type": "integer" },
+        "grade": { "type": "string" },
+        "school": { "type": "string" },
+        "avatar": {
+          "type": "object",
+          "properties": {
+            "type": { "type": "string" },
+            "hair": { "type": "string" },
+            "clothing": { "type": "string" },
+            "color": { "type": "string" },
+            "name": { "type": "string" }
+          }
+        },
+        "level": { "type": "integer" },
+        "points": { "type": "integer" },
+        "totalKm": { "type": "number" },
+        "totalMinutes": { "type": "integer" },
+        "parentId": { "type": "string" },
+        "teacherId": { "type": "string" },
+        "classId": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "name", "role"]
+    },
+    "Creature": {
+      "title": "Creature",
+      "description": "A creature that can be captured by children.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "type": { "type": "string" },
+        "rarity": { "type": "string", "enum": ["common", "uncommon", "rare", "epic", "legendary"] },
+        "points": { "type": "integer" },
+        "imageUrl": { "type": "string" }
+      },
+      "required": ["id", "name", "points"]
+    },
+    "CapturedCreature": {
+      "title": "CapturedCreature",
+      "description": "A record of a creature captured by a specific user.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "creatureId": { "type": "string" },
+        "capturedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "creatureId", "capturedAt"]
+    },
+    "ActivityLog": {
+      "title": "ActivityLog",
+      "description": "Daily activity log for a child.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "date": { "type": "string", "format": "date" },
+        "km": { "type": "number" },
+        "minutes": { "type": "integer" },
+        "steps": { "type": "integer" }
+      },
+      "required": ["userId", "date", "km", "minutes"]
+    },
+    "Challenge": {
+      "title": "Challenge",
+      "description": "A daily or weekly mission.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "type": { "type": "string", "enum": ["daily", "weekly"] },
+        "targetKm": { "type": "number" },
+        "targetMinutes": { "type": "integer" },
+        "pointsReward": { "type": "integer" }
+      }
+    },
+    "Achievement": {
+      "title": "Achievement",
+      "description": "A reward or badge for reaching milestones.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "badgeUrl": { "type": "string" },
+        "pointsReward": { "type": "integer" }
+      }
+    },
+    "UserAchievement": {
+      "title": "UserAchievement",
+      "description": "Record of an achievement earned by a user.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "achievementId": { "type": "string" },
+        "earnedAt": { "type": "string", "format": "date-time" }
+      }
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "User profiles"
+    },
+    "/creatures/{creatureId}": {
+      "schema": "Creature",
+      "description": "Master list of captureable creatures"
+    },
+    "/users/{userId}/capturedCreatures/{creatureId}": {
+      "schema": "CapturedCreature",
+      "description": "Creatures captured by a user"
+    },
+    "/users/{userId}/activityLogs/{date}": {
+      "schema": "ActivityLog",
+      "description": "Daily activity logs"
+    },
+    "/challenges/{challengeId}": {
+      "schema": "Challenge",
+      "description": "Global challenges"
+    },
+    "/achievements/{achievementId}": {
+      "schema": "Achievement",
+      "description": "Global achievements"
+    },
+    "/users/{userId}/achievements/{achievementId}": {
+      "schema": "UserAchievement",
+      "description": "Achievements earned by a user"
+    },
+    "/classes/{classId}/rankings": {
+      "schema": "object",
+      "description": "Snapshot of class rankings"
+    }
+  }
+}
